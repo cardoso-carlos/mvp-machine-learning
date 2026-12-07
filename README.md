@@ -94,7 +94,7 @@ Abra `notebook/mvp_bom_mau_pagador.ipynb` no Google Colab. O notebook carrega a 
 
 ## Links da entrega
 
-- [Notebook no Google Colab](https://colab.research.google.com/drive/1MfPfHPREB6tssITcQCcr6zy76OVMGUmA)
+- [Notebook no Google Colab](https://colab.research.google.com/drive/1MfPfHPREB6tssITcQCcr6zy76OVMGUmA?usp=sharing)
 - [Notebook no GitHub](notebook/mvp_bom_mau_pagador.ipynb)
 - [Vídeo de apresentação](docs/video_apresentacao_mvp.mp4)
 - [Dataset público v12](https://raw.githubusercontent.com/cardoso-carlos/mvp-dataset-publico/refs/heads/main/dataset_dados_financeiro_alunos_v12.csv)
