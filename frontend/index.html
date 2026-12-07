@@ -84,7 +84,7 @@
               <div class="field"><label for="RENDA_FAMILIAR">Renda familiar</label><input id="RENDA_FAMILIAR" name="RENDA_FAMILIAR" type="number" min="0.01" step="0.01" required></div>
               <div class="field"><label for="VALOR_PARCELA_PREVISTA">Parcela prevista</label><input id="VALOR_PARCELA_PREVISTA" name="VALOR_PARCELA_PREVISTA" type="number" min="0.01" step="0.01" required></div>
               <div class="field"><label for="VALOR_PARCELA_PREVISTA_COM_DESCONTO">Parcela com desconto</label><input id="VALOR_PARCELA_PREVISTA_COM_DESCONTO" name="VALOR_PARCELA_PREVISTA_COM_DESCONTO" type="number" min="0.01" step="0.01" required></div>
-              <div class="field"><label for="COMPROMETIMENTO_RENDA">Comprometimento da renda (%)</label><input id="COMPROMETIMENTO_RENDA" name="COMPROMETIMENTO_RENDA" type="number" min="0" max="200" step="0.01" required></div>
+              <div class="field"><label for="COMPROMETIMENTO_RENDA">Comprometimento da renda (%)</label><input id="COMPROMETIMENTO_RENDA" name="COMPROMETIMENTO_RENDA" type="number" min="0" max="200" step="0.01" required disabled aria-describedby="comprometimento-hint"><span id="comprometimento-hint" class="hint">Calculado automaticamente: parcela com desconto ÷ renda familiar × 100.</span></div>
             </div>
 
             <button id="submit-button" type="submit">Consultar previsão</button>
@@ -112,6 +112,9 @@
       const resultClass = document.querySelector("#result-class");
       const goodProbability = document.querySelector("#probability-good");
       const badProbability = document.querySelector("#probability-bad");
+      const incomeField = document.querySelector("#RENDA_FAMILIAR");
+      const discountedInstallmentField = document.querySelector("#VALOR_PARCELA_PREVISTA_COM_DESCONTO");
+      const incomeCommitmentField = document.querySelector("#COMPROMETIMENTO_RENDA");
       const numericFields = new Set(["IDADE", "BENEFICIO_FINANCEIRO_PERCENTUAL", "DIA_VENCIMENTO_ESCOLHIDO", "TRABALHA_ATUALMENTE", "RESIDENCIA_PROPRIA_SIM_NAO", "POSSUI_DEPENDENTES", "RENDA_FAMILIAR", "VALOR_PARCELA_PREVISTA", "VALOR_PARCELA_PREVISTA_COM_DESCONTO", "COMPROMETIMENTO_RENDA"]);
       const percentFormatter = new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 });
 
@@ -120,9 +123,26 @@
         statusMessage.classList.toggle("error", isError);
       }
 
+      function updateIncomeCommitment() {
+        const income = Number(incomeField.value);
+        const discountedInstallment = Number(discountedInstallmentField.value);
+        if (Number.isFinite(income) && income > 0 && Number.isFinite(discountedInstallment) && discountedInstallment >= 0) {
+          incomeCommitmentField.value = ((discountedInstallment / income) * 100).toFixed(2);
+          return;
+        }
+        incomeCommitmentField.value = "";
+      }
+
+      incomeField.addEventListener("input", updateIncomeCommitment);
+      discountedInstallmentField.addEventListener("input", updateIncomeCommitment);
+
       function payloadFromForm() {
         const data = new FormData(form);
-        return Object.fromEntries([...data.entries()].map(([name, value]) => [name, numericFields.has(name) ? Number(value) : String(value).trim()]));
+        const payload = Object.fromEntries([...data.entries()].map(([name, value]) => [name, numericFields.has(name) ? Number(value) : String(value).trim()]));
+        if (incomeCommitmentField.value !== "") {
+          payload.COMPROMETIMENTO_RENDA = Number(incomeCommitmentField.value);
+        }
+        return payload;
       }
 
       function showResult(result) {
@@ -135,9 +155,10 @@
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         setStatus("");
-        if (!form.checkValidity()) {
+        updateIncomeCommitment();
+        if (!form.checkValidity() || incomeCommitmentField.value === "") {
           form.reportValidity();
-          setStatus("Revise os campos obrigatórios.", true);
+          setStatus("Informe a renda familiar e a parcela com desconto para calcular o comprometimento da renda.", true);
           return;
         }
 
