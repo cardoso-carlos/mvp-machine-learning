@@ -92,6 +92,15 @@ Os testes usam o `tests/fixtures/golden_test_pagador.csv`, não treinam novament
 
 Abra `notebook/mvp_bom_mau_pagador.ipynb` no Google Colab. O notebook carrega a v12 por URL, mantém o holdout separado, compara algoritmos, executa `GridSearchCV`, aplica o gate da Etapa 3A e só promove um artefato aprovado.
 
+## Links da entrega
+
+- [Notebook no Google Colab](https://colab.research.google.com/drive/1MfPfHPREB6tssITcQCcr6zy76OVMGUmA)
+- [Notebook no GitHub](notebook/mvp_bom_mau_pagador.ipynb)
+- [Vídeo de apresentação](docs/video_apresentacao_mvp.mp4)
+- [Dataset público v12](https://raw.githubusercontent.com/cardoso-carlos/mvp-dataset-publico/refs/heads/main/dataset_dados_financeiro_alunos_v12.csv)
+
+O link do Colab e o repositório devem estar acessíveis ao avaliador no momento da entrega. O vídeo está versionado junto ao projeto e tem duração inferior a três minutos.
+
 ## Segurança e privacidade
 
 Leia [`docs/arquitetura_solid_e_seguranca.md`](docs/arquitetura_solid_e_seguranca.md) antes de usar dados reais. O documento cobre validação, pseudonimização, riscos de quasi-identificação, CORS, logs e carregamento seguro de `joblib`.
@@ -99,5 +108,4 @@ Leia [`docs/arquitetura_solid_e_seguranca.md`](docs/arquitetura_solid_e_seguranc
 ## Manuais de entrega
 
 - [`docs/manual_execucao_local.md`](docs/manual_execucao_local.md): instalação e execução na máquina local;
-- [`docs/manual_github_e_conformidade_mvp.md`](docs/manual_github_e_conformidade_mvp.md): publicação no GitHub e auditoria contra `04_MVP/anotacoes_mvp.md`;
-- [`docs/roteiro_video.md`](docs/roteiro_video.md): roteiro da apresentação de até três minutos.
+
