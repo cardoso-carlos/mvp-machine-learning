@@ -4,7 +4,6 @@ MVP de classificação do perfil de pagamento de alunos. O fluxo completo é:
 
 `dataset v12 → notebook Colab → Pipeline aprovado → API FastAPI → formulário web → PyTest`
 
-O histórico das decisões e das aprovações está em [`../docs/plano_execucao_mvp.md`](../docs/plano_execucao_mvp.md).
 
 ## Estado atual
 

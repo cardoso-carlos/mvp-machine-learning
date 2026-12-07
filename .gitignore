@@ -25,5 +25,8 @@ htmlcov/
 # Logs e arquivos temporários
 *.log
 *.tmp
-.mvp-machine-learning/docs/manual_github_e_conformidade_mvp.md
-.mvp-machine-learning/docs/roteiro_video.md
+.docs/manual_github_e_conformidade_mvp.md
+.docs/roteiro_video.md
+.artifacts/
+artifacts/
+docs/manual_github_e_conformidade_mvp
