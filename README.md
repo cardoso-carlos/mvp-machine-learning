@@ -43,6 +43,10 @@ O modelo recebe somente estas 18 features:
 
 `ID_CANDIDATO`, `BAIRRO`, `UF`, `MAU_PAGADOR` e `PERFIL_PAGADOR` não são aceitos no payload da API. A documentação de segurança explica por que a remoção de um identificador não equivale, sozinha, à anonimização completa.
 
+## Interpretação das estimativas
+
+As probabilidades apresentadas representam a proporção de votos dos três vizinhos mais próximos pelo modelo KNN. Portanto, os resultados podem aparecer em 0%, 33,3%, 66,7% ou 100%. Esses valores são estimativas do modelo e não probabilidades calibradas nem garantias de comportamento futuro.
+
 ## Instalação
 
 Na raiz de `mvp-machine-learning`:
