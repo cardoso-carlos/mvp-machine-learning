@@ -99,7 +99,8 @@ Abra `notebook/mvp_bom_mau_pagador.ipynb` no Google Colab. O notebook carrega a 
 
 - [Notebook no Google Colab](https://colab.research.google.com/drive/1MfPfHPREB6tssITcQCcr6zy76OVMGUmA?usp=sharing)
 - [Notebook no GitHub](notebook/mvp_bom_mau_pagador.ipynb)
-- [Vídeo de apresentação](docs/video_apresentacao_mvp.mp4)
+- [Vídeo de apresentação](docs/MVP_Classificacao_Perfil_Pagamento_3min.mp4)
+- [Vídeo de apresentação - Google Drive](https://drive.google.com/file/d/1Y2RftKhyaM36qsn6pgZ7iygLT0REo94E/view?usp=sharing)
 - [Dataset público v12](https://raw.githubusercontent.com/cardoso-carlos/mvp-dataset-publico/refs/heads/main/dataset_dados_financeiro_alunos_v12.csv)
 
 O link do Colab e o repositório devem estar acessíveis ao avaliador no momento da entrega. O vídeo está versionado junto ao projeto e tem duração inferior a três minutos.
